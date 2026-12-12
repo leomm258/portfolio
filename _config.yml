@@ -1,0 +1,3 @@
+# Keep the Claude handoff notes out of the published site.
+exclude:
+  - CLAUDE.md
