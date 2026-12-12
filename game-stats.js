@@ -7,6 +7,7 @@
   let snapshot;
   let inFlight = false;
   // Optional parts: the home page shows a compact strip without the status line or sources.
+  // The HTML starts in the stale state; the label only switches to live for a fresh snapshot.
   const status = root.querySelector('.stats-updated');
   const ccuLabel = root.querySelector('[data-ccu-label]');
   const peakDetail = root.querySelector('[data-peak-detail]');
@@ -15,7 +16,7 @@
     const minutes = Math.max(0, Math.floor((Date.now() - Date.parse(snapshot.updatedAt)) / 60000));
     const stale = minutes > 20;
     root.classList.toggle('stats-stale', stale);
-    if (ccuLabel) ccuLabel.textContent = stale ? (ccuLabel.dataset.stale || 'PLAYERS · LAST SNAPSHOT') : (ccuLabel.dataset.live || 'PLAYERS ONLINE · CCU');
+    if (ccuLabel) ccuLabel.textContent = stale ? ccuLabel.dataset.stale : ccuLabel.dataset.live;
     if (!status) return;
     status.textContent = `${stale ? 'Last available snapshot' : 'Updated'} · ${minutes < 1 ? 'just now' : minutes < 60 ? `${minutes} min ago` : new Date(snapshot.updatedAt).toLocaleString()}${stale ? '' : ' · Auto refresh'}`;
     status.title = new Date(snapshot.updatedAt).toLocaleString();
@@ -54,7 +55,7 @@
         } catch {}
       }
       if (snapshot) ageLabel();
-      else if (status) status.textContent = 'Automatic update unavailable · showing the dated snapshot below';
+      else if (status) status.textContent = 'Automatic update unavailable · showing the last saved snapshot';
     } finally { inFlight = false; }
   }
   refresh();

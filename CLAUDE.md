@@ -13,6 +13,7 @@ Leo parle français : réponds-lui en français. Le contenu du site, lui, est en
 - Pas de contenu « bidon » qui se fait passer pour du vrai (faux extrait de code, faux témoignage, faux chiffres).
   Leo a fait retirer un exemple de code Luau inventé pour cette raison.
 - Garde l'identité visuelle existante (voir plus bas) : on l'affine, on ne la remplace pas.
+- Images : WebP pour les visuels (les captures des jeux sont en `.webp`), avec `width`/`height` égaux à la taille réelle du fichier.
 
 ## Structure
 
@@ -31,11 +32,15 @@ Site statique sans build ni framework : HTML, CSS et JS à plat à la racine.
 | `game-stats.js` | Stats live de Keyboard Escape (accueil + page du jeu) |
 | `analytics.js` | Umami (cloud UE). Désactivé sur localhost et les aperçus. Raccourci admin caché : 5 clics rapides sur le logo de la nav, sur l'accueil |
 | `update-game-stats.mjs` + `.github/workflows/game-stats.yml` | Collecte des stats Roblox |
+| `404.html` | Page d'erreur GitHub Pages. Utilise `<base href="/">` pour que ses liens marchent à n'importe quelle profondeur d'URL |
+| `robots.txt`, `sitemap.xml` | Référencement. Ajoute toute nouvelle page au sitemap |
+| `og-image.jpg` | Image d'aperçu (1200×630) utilisée par les balises `og:` de chaque page quand on partage un lien |
+| `favicon.png`, `apple-touch-icon.png` | Icônes (tirées de `avatar.jpg`) |
 
 ### Cache des fichiers
 
-Chaque page charge ses assets avec un paramètre de version : `styles.css?v=pages-1`, `heritage.css?v=7`, `script.js?v=heritage-1`, `game-stats.js?v=2`, `analytics.js?v=pages-1`.
-**Quand tu modifies un de ces fichiers, augmente sa version dans toutes les pages qui le chargent** (les 8 pages HTML ; `game-stats.js` seulement dans `index.html` et `keyboard-escape.html`), sinon les visiteurs gardent l'ancienne version en cache.
+Chaque page charge ses assets avec un paramètre de version : `styles.css?v=pages-2`, `heritage.css?v=8`, `script.js?v=heritage-1`, `game-stats.js?v=3`, `analytics.js?v=pages-1`.
+**Quand tu modifies un de ces fichiers, augmente sa version dans toutes les pages qui le chargent** (les 8 pages HTML, plus `404.html` pour les CSS ; `game-stats.js` seulement dans `index.html` et `keyboard-escape.html`), sinon les visiteurs gardent l'ancienne version en cache.
 
 ### Stats des jeux
 
@@ -43,6 +48,7 @@ Chaque page charge ses assets avec un paramètre de version : `styles.css?v=page
 - `game-stats.js` lit `https://raw.githubusercontent.com/leomm258/portfolio/game-stats/game-stats.json`. Au-delà de 20 minutes, le libellé passe de « PLAYING NOW » à « LAST SNAPSHOT ».
 - Le fichier `game-stats.json` sur `main` sert seulement de valeur de départ ou de secours.
 - Le cron est réglé toutes les 5 minutes, mais GitHub ne lance en pratique ce workflow qu'environ 2 fois par jour. Le site affiche donc presque toujours « LAST SNAPSHOT ». Piste possible : un service externe qui déclenche `workflow_dispatch`, ou une petite fonction serverless.
+- Le HTML démarre en état « snapshot » (classe `stats-stale`, libellé « LAST SNAPSHOT ») avec les chiffres du dernier relevé écrits en dur : le libellé ne passe à « PLAYING NOW » que si le script reçoit un relevé de moins de 20 minutes. Ne jamais remettre un libellé « live » par défaut. Les libellés viennent des attributs `data-live` / `data-stale`.
 - Le HTML des stats peut prendre deux formes. Le bandeau compact de l'accueil (`.hero-proof`) n'a ni ligne de statut ni détail du pic : `game-stats.js` gère ces éléments comme optionnels, garde ça intact.
 
 ## Identité visuelle
@@ -70,4 +76,3 @@ Dans un environnement sans accès à Google Fonts, les titres s'affichent dans u
 
 1. **Le plus gros gain :** remplacer les visuels du Cooking game et du Modern menu (cœur, nœud) par de vraies captures ou de courts clips en boucle, fournis par Leo.
 2. Rendre les stats vraiment « live » (voir la section Stats des jeux).
-3. `ambient.mp3` n'est plus référencé nulle part depuis la suppression de la musique. On peut le supprimer, avec l'accord de Leo.

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://leorizoto.fr/sitemap.xml
