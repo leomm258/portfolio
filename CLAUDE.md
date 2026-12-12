@@ -27,7 +27,7 @@ Site statique sans build ni framework : HTML, CSS et JS à plat à la racine.
 | `keyboard-escape.html`, `read-my-mind.html` | Pages des jeux (Leo est scripteur sur +1 Speed Keyboard Escape, créateur de Read My Mind!) |
 | `cooking-game.html`, `modern-menu.html` | Pages des showcases jouables |
 | `styles.css` | Styles de base (ancienne couche) |
-| `heritage.css` | Couche principale de styles, chargée après `styles.css`, qui la surcharge. La fin du fichier contient le bloc `2026-11 refresh` (dernière refonte) |
+| `heritage.css` | Couche principale de styles, chargée après `styles.css`, qui la surcharge. La fin du fichier contient le bloc `2026-11 refresh` (dernière refonte), puis le bloc `2026-12 cleanup` (correctifs) |
 | `script.js` | Écran d'entrée, navigation, interactions |
 | `game-stats.js` | Stats live de Keyboard Escape (accueil + page du jeu) |
 | `analytics.js` | Umami (cloud UE). Désactivé sur localhost et les aperçus. Raccourci admin caché : 5 clics rapides sur le logo de la nav, sur l'accueil |
